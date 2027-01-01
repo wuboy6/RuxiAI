@@ -1,0 +1,76 @@
+{
+  "players": [
+    2,
+    3,
+    4
+  ],
+  "roles": [
+    "post",
+    "radio",
+    "keeper",
+    "sailor"
+  ],
+  "sources": [
+    "原创教学本，四个地点、两幕和三种投票结果。"
+  ],
+  "stages": [
+    {
+      "questions": 1,
+      "hints": 1,
+      "handouts": [
+        {
+          "id": "gate",
+          "scope": "table",
+          "pages": []
+        }
+      ],
+      "search": [
+        {
+          "id": "seal",
+          "scope": "finder",
+          "pages": []
+        },
+        {
+          "id": "line",
+          "scope": "finder",
+          "pages": []
+        },
+        {
+          "id": "board",
+          "scope": "table",
+          "pages": []
+        },
+        {
+          "id": "rope",
+          "scope": "finder",
+          "pages": []
+        }
+      ]
+    },
+    {
+      "questions": 1,
+      "hints": 1,
+      "handouts": [
+        {
+          "id": "order",
+          "scope": "table",
+          "pages": []
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "east": {
+      "title": "熄灭的塔",
+      "handouts": []
+    },
+    "west": {
+      "title": "海雾中的第一束光",
+      "handouts": []
+    },
+    "split": {
+      "title": "停航的夜晚",
+      "handouts": []
+    }
+  }
+}

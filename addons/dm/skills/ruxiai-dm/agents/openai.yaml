@@ -1,0 +1,4 @@
+interface:
+  display_name: "RuxiAI 可选主持"
+  short_description: "给已经能独立通关的剧本加上主持问答，支持单独提问和跨幕追问"
+  default_prompt: "请使用 $ruxiai-dm 给已经过离线验收的主持包增加可选主持流程，原包和原工程保持不变。"

@@ -1,0 +1,10 @@
+{
+  "players": [1,2,3],
+  "roles": ["watch","dock","engineer"],
+  "sources": ["作者设定 1：第一幕各席领取自己的记录，第二幕公开校时单，结案后才给出复盘。"],
+  "stages": [
+    {"questions":1,"hints":1,"handouts":[{"id":"log","scope":"watch","pages":["clock"]},{"id":"message","scope":"dock","pages":[]},{"id":"motor","scope":"engineer","pages":[]}]},
+    {"questions":2,"hints":2,"handouts":[{"id":"comparison","scope":"table","pages":["compare"]}]}
+  ],
+  "endings":{"finale":{"title":"校准以后的夜晚","handouts":[]}}
+}

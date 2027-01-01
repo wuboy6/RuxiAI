@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102637"><title>创作台 · RuxiAI</title>
+<link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/studio-novel.css">
+<script src="/studio-auto.js" defer></script><script src="/studio-novel.js" defer></script><script src="/studio.js" defer></script>
+</head><body>
+<header>
+<a class="brand" href="/" title="返回剧本库"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 36 12 33 29 20 37 7 29 4 12ZM4 12l16 25 16-25M10 9l10 28L30 9M15 6l5 31 5-31M7 28h26"/></svg>入戏 <span>Studio</span></a>
+<button id="projects" title="新建或切换作品"></button>
+<div class="grow"></div>
+<button id="save" title="立即保存（Ctrl + S）">已保存</button>
+<button id="check" class="secondary">模拟通关</button>
+<button id="release" class="primary">导出作品</button>
+</header>
+<div class="layout">
+<nav id="outline" aria-label="创作目录"></nav>
+<main id="editor"><p>正在打开创作台…</p></main>
+<aside id="preview" aria-label="玩家预览">
+<div class="previewTop"><h2>玩家预览</h2><button id="reset" title="重置本幕预览">重置</button></div>
+<div class="selectors"><select id="person" aria-label="扮演角色"></select><select id="size" aria-label="模拟人数"></select></div>
+<div id="screen"></div></aside>
+</div>
+<footer><button id="problems" aria-live="polite">检查作品</button><span class="grow"></span><span id="progress"></span><a href="/">返回剧本库</a></footer>
+<div class="mobilebar"><button id="navBtn">目录</button><button id="writeBtn">编辑</button><button id="eyeBtn">预览</button><button id="testBtn">模拟</button></div>
+<dialog id="dialog"><div id="body"></div><button id="dismiss" aria-label="关闭弹窗">×</button><div id="dialogError" role="alert"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<noscript>请在浏览器中启用 JavaScript，再打开创作台。</noscript>
+</body></html>

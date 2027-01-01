@@ -1,0 +1,119 @@
+/* Keep the authoring paper, ink and typesetting shared with Studio. */
+.novelStudio,.novelNotes{overflow-wrap:anywhere}
+.novelSteps{display:flex;list-style:none;padding:0;margin:0 0 20px;border-bottom:1px solid var(--line);color:var(--slate);font-size:14px}
+.novelSteps li{flex:1;display:flex;align-items:center;gap:10px;padding:8px 0 10px}
+.novelSteps [aria-current]{box-shadow:0 2px var(--blue);color:var(--blue);font-weight:650}
+.novelSteps i,.novelChapter i{font:italic 17px Georgia,serif}
+.novelTitle{font:700 24px/1.45 var(--song);letter-spacing:.05em}
+.novelFile{display:flex;align-items:center;position:relative;gap:19px;cursor:pointer;padding:28px 24px;color:#ffe9c4;background:#173733;outline:1px solid #b49d6d;outline-offset:-5px;transition:background .16s}
+.novelFile:hover,.novelFile:focus-within{background:#245048;outline-color:#f8ca78}
+.novelFile svg{width:36px;height:36px;stroke-width:1.3}
+.novelFile strong{font:700 21px/1.5 var(--song);letter-spacing:.06em}
+.novelFile p{color:#dedcca;font-size:13px;margin-top:5px;font-weight:400}
+.novelFile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.novelFile.compact{padding:16px 20px;gap:11px}
+.novelFile.compact svg{width:22px;height:22px}
+.novelFile.compact strong{font-size:17px}
+.novelExample{margin-top:12px}
+.novelStudio .history small{flex:none}
+.novelStudio label:not(.novelFile),.novelNotes label{color:#4e493d}
+.novelStudio :is(input,textarea):not([type=file]),.novelNotes select{background-color:#fffcf4;border-color:#c8ba9d;color:var(--ink)}
+.novelIndex{border-block:1px solid var(--line);padding:12px 0;margin:15px 0}
+.novelIndex summary{cursor:pointer;font-size:14px;color:#584d3c}
+.novelOpening{margin-top:18px;border-left:3px solid #406158;padding-left:14px}
+.novelOpening h3{font-family:var(--song);font-size:19px;color:#20483a}
+.novelOpening.isExcerpt{border-color:var(--blue)}
+.novelOpening.isExcerpt h3{color:var(--blue)}
+.novelOpening p,.novelIndex .row .text{margin-top:4px}
+.novelOpening p:first-of-type{color:var(--ink)}
+.novelGuide>.link,.novelIndex>.row,.novelNotes h4{margin-top:10px}
+.novelGuide .relation .relation{border:0;padding-bottom:0}
+.novelGuide .novelQuote{font-size:14px}
+.novelRange{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.novelRange label{margin-top:4px;min-width:0}
+.novelRange :is(input,select){padding:7px 10px}
+.novelToc{margin-top:12px;border-top:1px solid var(--line);font-size:14px}
+.novelChapter{display:grid;align-items:center;grid-template-columns:48px 1fr auto auto;gap:12px;min-height:39px;padding:3px 12px;border-bottom:1px solid var(--line)}
+.novelChapter i,.novelChapter small,.novelToc .row small,.novelLink small{color:var(--slate);font-weight:400}
+.novelChapter.selected{background:#e9e5d4;box-shadow:inset 2px 0 #3f6759}
+.novelTools{margin-block:15px}
+.novelInstructions summary{cursor:pointer;font-size:14px;color:#5f5747}
+.novelNotes .heading{margin-top:22px}
+.novelNotes .novelLink{padding:8px 0}
+.novelLink summary{display:flex;gap:8px 20px;flex-wrap:wrap}
+.novelLink strong{font-weight:600}
+.novelLink .text,.novelSeat .text{color:#4f5148}
+.novelQuote{margin:10px 0 6px;padding:5px 13px;border-left:2px solid #b99963;color:#373e33;font:16px/1.7 var(--song)}
+.novelQuote small{font:13px/1.6 system-ui,sans-serif;display:block;color:#755b34;margin-bottom:2px}
+.novelQuote mark{background:#f4d8a1;color:#482919}
+.novelSeat{padding-block:15px}
+.novelSeat .relation{font-size:14px}
+.novelSeat+details h4{margin-top:15px}
+.novelNotes details[open]>.novelQuote{animation:open .18s ease-out both}
+@media(max-width:560px){
+  .novelSteps{font-size:13px}
+  .novelSteps li{gap:4px}
+  .novelSteps i{font-size:14px}
+  .novelFile{padding:21px 17px;gap:12px}
+  .novelFile svg{width:28px;height:28px}
+  .novelFile strong{font-size:19px}
+  .novelFile p{font-size:12px}
+  .novelStudio .history{display:grid;gap:4px}
+  .novelChapter{grid-template-columns:32px 1fr auto;gap:7px;padding-inline:8px}
+  .novelChapter small{display:none}
+  .novelTools{gap:7px}
+  .novelNotes .novelRange{grid-template-columns:1fr;gap:8px}
+  .novelRange{gap:10px}
+  .novelStudio .row.end button,.novelTools button{padding:8px 10px}
+}
+
+.novelCoverage{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:14px 0 10px;font-size:14px}
+.novelCoverage .novelInstructions{margin:0;max-width:100%}
+.novelCoverage strong,.novelPath .row strong,.novelBefore strong{color:#25584a}
+.novelNotes .novelInstructions{margin:12px 0}
+.novelNotes .novelTabs{margin-block:10px 14px;gap:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper)}
+.novelTabs button{min-width:0;padding:7px 0}
+.novelTabs .truncate{white-space:normal}
+.novelReviewBody{animation:open .16s ease-out both}
+.novelReviewBody .heading{margin:16px 0 10px}
+.novelSort label{display:flex;align-items:center;gap:8px;margin:0;white-space:nowrap;font-size:13px}
+.novelSort select{margin-top:0;padding:5px 8px;font-size:14px;width:auto}
+.novelPath{margin:13px 0 0;padding:0;list-style:none}
+.novelPath li{border-inline-start:1px solid #b7ab91;padding:0 0 10px 18px;margin-left:5px;position:relative}
+.novelPath li:last-child{border-color:transparent}
+.novelPath li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:#547468}
+.novelPath li[data-kind="flashback"]::before,.novelPath li[data-kind="loop"]::before{background:var(--blue)}
+.novelPath li:not([data-kind="event"]) .row strong{color:var(--blue)}
+.novelPath .row{gap:4px 12px;font-size:14px}
+.novelPath .row span{color:#6d6354}
+.novelPath .novelLink{border:none;padding:3px 0 7px}
+.novelPath .novelLink summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.novelPath summary small{grid-area:2 / 1;font-size:13px}
+.novelPath .novelLink summary:after{grid-area:1 / 2}
+.novelLink small{font-size:13px}
+.novelLink summary strong{min-width:0}
+.novelBefore{margin:8px 0;padding:9px 13px;background:#e8e5d855;font-size:14px}
+.novelBefore .novelQuote{font-size:14px}
+.novelEvent{color:#85502e;margin:12px 0 0;font-size:14px}
+.novelNotes .novelRange+.novelRange:not(:empty){margin-top:10px}
+.novelStudio .novelCommit{position:sticky;bottom:-30px;background:var(--paper);border-top:1px solid var(--line);padding:12px 0 16px;z-index:1}
+@media(max-width:560px){
+  .novelNotes .novelTabs button{font-size:13px;line-height:1.55}
+  .novelStudio .novelCommit{gap:6px}
+  .novelCommit button{min-width:0}
+  .novelPath li{padding-left:13px}
+  .novelPath .novelLink summary{font-size:14px}
+  .novelSort strong{font-size:14px}
+  .novelCoverage{display:block}
+  .novelCoverage span{display:block;margin-top:4px}
+}
+@media(max-width:370px){.novelNotes .novelTabs{grid-template-columns:1fr 1fr}}
+
+@media(max-width:880px){.novelStudio .novelCommit{bottom:-24px}}
+
+.novelModel{margin-top:18px;border-block:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.novelModel .novelInstructions summary{color:var(--blue);font-weight:600}
+.novelModel .novelInstructions strong{display:block;margin-top:14px}
+.novelModel .check{align-items:flex-start}
+.novelModel .check input{margin-top:3px}
+.novelModel button{margin-top:12px}

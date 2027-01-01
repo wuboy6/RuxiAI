@@ -1,0 +1,4 @@
+interface:
+  display_name: "RuxiAI 剧本美术"
+  short_description: "给剧本画封面、场景和牌背，检查画面后再决定谁能在第几幕看到"
+  default_prompt: "请用 $ruxiai-art 为我的本地剧本设计不剧透的封面，确认生图来源并检查实际画面。"

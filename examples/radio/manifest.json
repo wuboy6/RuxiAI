@@ -1,0 +1,31 @@
+{
+  "id": "example.radio",
+  "format": "ruxi.pack/0.2",
+  "kind": "host",
+  "revision": 1,
+  "title": "午夜电台",
+  "summary": "零点整，失踪七天的女主播又开口了。\n直播间的门从里面反锁，话筒却早已断线。",
+  "players": [
+    2,
+    3,
+    4
+  ],
+  "requires": [
+    "reading/1",
+    "ready/1",
+    "role-pick/1",
+    "handouts/1",
+    "hints/1",
+    "review/1",
+    "multi-role/1",
+    "tabletop/1",
+    "vote-plurality/1"
+  ],
+  "rights": {
+    "credit": "RuxiAI 原创短篇 · 插图由宿主生成",
+    "play": "personal",
+    "redistribute": "yes",
+    "adapt": "yes",
+    "commercial": "ask"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RuxiAI 剧本创作"
+  short_description: "把小说或角色本改成能玩的剧本杀，逐幕检查每位玩家能看到的线索"
+  default_prompt: "请使用 $ruxiai 从故事开头改编第一卷，核对人物关系与倒叙时机，为关键行动设计不同后果，并验证各席位和结局。"

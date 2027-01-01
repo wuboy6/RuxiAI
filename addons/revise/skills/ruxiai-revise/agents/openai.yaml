@@ -1,0 +1,4 @@
+interface:
+  display_name: "RuxiAI 反馈改稿"
+  short_description: "根据试玩反馈查找剧情问题，试写下一版并从开局到结案对照试玩"
+  default_prompt: "请用 $ruxiai-revise 复查这份成品和反馈，保留原版，写出有依据的修改并从头试玩，对照结案结果。"

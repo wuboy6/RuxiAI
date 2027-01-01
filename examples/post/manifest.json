@@ -1,0 +1,31 @@
+{
+  "format": "ruxi.pack/0.2",
+  "kind": "host",
+  "id": "example.post",
+  "revision": 1,
+  "title": "潮汐邮局",
+  "summary": "风暴封港前，一封早已寄出的信又回到了邮局。末班船即将离岸，你们只有一次改投的机会。",
+  "players": [
+    2,
+    3,
+    4
+  ],
+  "requires": [
+    "reading/1",
+    "ready/1",
+    "role-pick/1",
+    "handouts/1",
+    "hints/1",
+    "review/1",
+    "multi-role/1",
+    "vote-unanimous/1",
+    "search/1"
+  ],
+  "rights": {
+    "credit": "RuxiAI · 原创教学短本",
+    "play": "personal",
+    "redistribute": "yes",
+    "adapt": "ask",
+    "commercial": "ask"
+  }
+}

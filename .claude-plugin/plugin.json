@@ -1,0 +1,19 @@
+{
+  "name": "ruxiai",
+  "version": "1.0.0",
+  "description": "把你的小说或剧本杀做成浏览器游戏，分发角色和线索，再逐幕试玩。",
+  "author": {
+    "name": "Wuboy",
+    "email": "wuboyonly@outlook.com"
+  },
+  "keywords": [
+    "ruxiai",
+    "mystery",
+    "tabletop",
+    "剧本杀"
+  ],
+  "skills": [
+    "./addons/dm/skills/",
+    "./addons/revise/skills/"
+  ]
+}

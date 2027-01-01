@@ -1,0 +1,13 @@
+{
+  "name": "ruxiai-local",
+  "owner": {"name": "Wuboy", "email": "wuboyonly@outlook.com"},
+  "metadata": {"description": "用自己的故事做一本剧本杀，在电脑上试一局。"},
+  "plugins": [
+    {
+      "name": "ruxiai",
+      "source": "./",
+      "description": "整理角色本和线索卡，检查每位玩家在每一幕能看到什么。",
+      "version": "1.0.0"
+    }
+  ]
+}

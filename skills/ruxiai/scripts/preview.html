@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1824">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>剧本预览 · RuxiAI</title>
+<style>
+:root {
+  color-scheme: dark;
+  --sea: #0a1824;
+  --ink: #eef0eb;
+  --soft: #a3bbc7;
+  --lit: #efb77e;
+  --rule: #89adbe38;
+  --song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", SimSun, serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; background: var(--sea); color: var(--ink);
+  font: 16px/1.85 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-wrap: anywhere;
+}
+h1, h2, h3, p, fieldset { margin: 0 }
+button, input { font: inherit; color: inherit; cursor: pointer }
+button { border: 0; padding: 0; background: none; touch-action: manipulation }
+button:disabled, input:disabled { cursor: default }
+:focus-visible { outline: 2px solid #ffcc93; outline-offset: 5px }
+::selection { background: #71472c; color: white }
+.wrap { width: min(1096px, 86%); margin-inline: auto }
+.mast {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #0a1a28; border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; min-height: clamp(248px, 30svh, 324px);
+}
+.harbor {
+  position: absolute; z-index: -2; pointer-events: none; width: auto; height: 100%;
+  max-height: 470px; min-height: 290px; left: calc(50% + min(27vw, 343px));
+  bottom: 0; transform: translateX(-63%);
+  mask-image: linear-gradient(90deg, transparent, #000 10% 93%, transparent);
+}
+.mast::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #091925ed 1%, #091925c9 27%, #09192570 53%, transparent 72%),
+              linear-gradient(180deg, #07162390, transparent 28%, transparent 77%, #08182570);
+}
+.top, .identity, .connection, .eyebrow, .privacy, .actions, .count, .primary, .toggle {
+  display: flex; align-items: center;
+}
+.top { justify-content: space-between; padding-top: max(22px, env(safe-area-inset-top)); gap: 10px }
+.identity { gap: 10px; line-height: 1.2; color: var(--lit) }
+.identity strong { font-size: 19px; color: var(--ink); letter-spacing: .01em; font-weight: 620 }
+.identity span { color: #b3c6ce; border-left: 1px solid #b3c6ce55; padding-left: 14px; margin-left: 4px; font-size: 13px; letter-spacing: .12em }
+.connection { gap: .65em; font-size: 13px; color: #d0dce1 }
+.connection::before { content: ""; height: 6px; width: 6px; border-radius: 50%; background: #8ba5b4 }
+.online::before { background: var(--lit); box-shadow: 0 0 9px #ffc1809e }
+.intro { flex: 1; display: flex; justify-content: center; flex-direction: column; padding-block: 34px 44px }
+h1, h2, h3 { font-family: var(--song); line-height: 1.45; font-weight: 600; text-wrap: pretty }
+h1 { width: 65%; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: .08em; color: #fff7e8 }
+#summary { width: min(60%, 39em); margin-top: 11px; color: #c3d4dc; font-size: 15px; line-height: 1.9; white-space: pre-line; text-wrap: balance }
+.standby .mast { min-height: min(76svh, 460px) }
+.standby .intro { padding-block: 60px 80px }
+.standby h1 { font-size: clamp(32px, 3.3vw, 46px) }
+.light { animation: light 6s ease-in-out infinite }
+@keyframes light { 0%, 100% { opacity: .62 } 50% { opacity: 1 } }
+@keyframes arrive { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: translateY(0) } }
+.arrive { animation: arrive .36s ease-out }
+main { padding-block: clamp(30px, 5vh, 56px) max(38px, env(safe-area-inset-bottom)) }
+.reading { display: grid; grid-template-columns: minmax(0, 1.93fr) minmax(0, 1fr); gap: clamp(34px, 5vw, 76px) }
+.eyebrow { gap: 10px; color: var(--lit); font-size: 14px; letter-spacing: .1em; line-height: 24px; font-weight: 500 }
+.eyebrow svg, .primary svg { flex: none }
+#round { font-variant-numeric: tabular-nums }
+h2 { font-size: clamp(27px, 2.35vw, 35px); margin: 16px 0 17px; letter-spacing: .05em }
+.prose { white-space: pre-wrap; line-height: 2; color: #d8e3e7; font-size: 17px; letter-spacing: .022em; text-wrap: pretty }
+aside { border-left: 1px solid var(--rule); padding-left: clamp(26px, 3.7vw, 51px) }
+.privacy { justify-content: space-between; gap: 10px; min-height: 24px }
+.toggle { position: relative; gap: 6px; font-size: 13px; color: var(--soft); line-height: 24px }
+.toggle::before { content: ""; position: absolute; inset: -10px -6px }
+.toggle:hover { color: var(--ink) }
+.toggle[aria-expanded="true"] .slash { display: none }
+#roleName { font-size: 25px; margin: 15px 0 9px; letter-spacing: .06em }
+aside .prose { color: #bfd0d9; font-size: 15px; line-height: 1.9 }
+#clue { border-top: 1px solid var(--rule); margin-top: 23px; padding-top: 20px }
+#clue h3 { color: var(--lit); font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1.7; letter-spacing: .1em; margin-bottom: 8px }
+#clueText { color: #e1e7e9 }
+#covered { margin-top: 18px; color: var(--soft); font-size: 14px }
+#ballot { margin-top: 26px; padding: 0; border: 0; min-width: 0 }
+legend { color: var(--lit); font-size: 14px; letter-spacing: .08em; padding: 0 0 10px }
+.choice { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--rule); min-height: 53px; padding: 10px 12px; cursor: pointer; line-height: 1.65; transition: background .2s }
+.choice:first-child { border-top: 1px solid var(--rule) }
+.choice input { flex: none; appearance: none; width: 19px; height: 19px; border-radius: 50%; margin: 0; border: 1px solid #839da9 }
+.choice input:checked { background: var(--lit); box-shadow: inset 0 0 0 4px #132432; border-color: var(--lit) }
+.choice:has(:checked) { color: #ffd2a0; background: #efb77e0e }
+#ballot:disabled .choice { cursor: default; opacity: .75 }
+#ballot:enabled .choice:hover { background: #b3ced510 }
+#notice { margin-top: 22px; color: #ffd3a7; font-size: 14px }
+.actions { border-top: 1px solid var(--rule); margin-top: clamp(30px, 5vh, 56px); padding-top: 25px; justify-content: space-between; gap: 20px }
+.count { gap: 14px; color: #c8d6dd; font-size: 15px; font-variant-numeric: tabular-nums; flex-wrap: wrap }
+progress { height: 3px; width: 88px; border: 0; background: #2b4352; border-radius: 3px; overflow: hidden; color: var(--lit); appearance: none }
+progress::-webkit-progress-bar { background: #2b4352 }
+progress::-webkit-progress-value { background: var(--lit); transition: width .35s }
+progress::-moz-progress-bar { background: var(--lit) }
+.primary { flex: none; background: var(--lit); color: #131b23; border-radius: 6px; justify-content: center; gap: 24px; min-height: 50px; min-width: 190px; padding: 11px 25px; line-height: 1.6; font-size: 16px; font-weight: 600; letter-spacing: .04em; transition: background .2s, transform .2s }
+.primary svg { transition: transform .2s }
+.primary:enabled:hover { background: #ffcd96 }
+.primary:enabled:hover svg { transform: translateX(3px) }
+.primary:enabled:active { transform: translateY(2px) }
+.primary:disabled { background: #253b49; color: #adc1cd; font-weight: 400 }
+.primary:disabled svg { display: none }
+@media (max-width: 850px) {
+  .wrap { width: 89% }
+  .reading { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 26px }
+  aside { padding-left: 25px }
+  .prose { font-size: 16px }
+  aside .prose { font-size: 15px }
+}
+@media (max-width: 680px) {
+  .wrap { width: auto; margin-inline: max(22px, 6vw) }
+  .top { padding-top: max(17px, env(safe-area-inset-top)) }
+  .identity { gap: 7px }
+  .identity svg { width: 24px }
+  .identity strong { font-size: 17px }
+  .identity span { font-size: 12px; padding-left: 10px; margin-left: 3px }
+  .connection { font-size: 12px }
+  .mast, .standby .mast { min-height: 0 }
+  .harbor { left: 74%; bottom: auto; top: 0; height: 250px; min-height: 0 }
+  .mast::after { background: linear-gradient(180deg, #071623bf, transparent 58px, transparent 128px, #0a1a28ca 195px, #0a1a28 247px) }
+  .intro, .standby .intro { padding: 119px 0 24px }
+  .standby .intro { padding-bottom: 42px }
+  h1, .standby h1 { width: 100%; font-size: clamp(26px, 7.4vw, 35px); letter-spacing: .045em }
+  #summary { width: 100%; font-size: 14px; margin-top: 8px }
+  main { padding-top: 24px }
+  .reading { display: block }
+  h2 { margin: 10px 0 13px; font-size: 25px }
+  aside { padding: 21px 0 0; margin-top: 25px; border-left: 0; border-top: 1px solid var(--rule) }
+  #roleName { font-size: 22px; margin: 11px 0 6px }
+  #clue { border-top: 0; margin-top: 14px; padding: 0 }
+  #clue h3 { margin-bottom: 4px }
+  .actions { flex-direction: column; gap: 16px; padding-top: 19px; margin-top: 25px }
+  .count { font-size: 14px; width: 100%; justify-content: space-between }
+  progress { flex: 1; max-width: 112px }
+  .primary { width: 100%; min-height: 52px }
+}
+@media (max-width: 355px) { .identity span { display: none } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+.rxTools:empty,.rxStack:empty{display:none}
+.rxTools,.rxStack{margin-top:20px}
+.rxTools{display:flex;flex-wrap:wrap;gap:10px}
+.rxTools button,.rxSoft,.rxViewer button{min-height:42px;line-height:1.5;border:1px solid #b38d5f87;color:#ffd4a0;border-radius:4px;padding:8px 13px;font-size:15px}
+.rxSoft{margin-top:12px}
+.rxTools button:hover,.rxSoft:hover,.rxViewer button:hover{background:#e4ac681f}
+.rxStack details{border-block-start:1px solid var(--rule);padding:12px 0}
+.rxStack summary{cursor:pointer;color:var(--lit);font-size:16px;line-height:1.75}
+.rxStack p{margin:8px 0;color:#c7d8e0;line-height:1.85;font-size:16px;white-space:pre-wrap}
+.rxStack h3{color:var(--lit);font-size:15px;margin:14px 0 6px}
+.rxNotes{width:100%;min-height:76px;color:var(--ink);border-radius:4px;border:1px solid var(--rule);background:#071925;padding:10px;resize:vertical;font:inherit}
+.rxViewer{width:min(1080px,96vw);height:93dvh;margin:auto;max-width:none;max-height:none;padding:0;border:1px solid var(--rule);background:#081b28;color:var(--ink)}
+.rxViewer[open]{display:flex;flex-direction:column}
+.rxViewer::backdrop{background:#030d16eb}
+.rxViewer header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px}
+.rxViewer strong{font-size:15px;overflow-wrap:anywhere}
+.rxViewer nav{display:flex;gap:6px}
+.rxCanvas{min-height:0;flex:1;overflow:auto;text-align:center;overscroll-behavior:contain;background:#06131b}
+.rxCanvas img{display:block;max-width:100%;max-height:100%;margin:auto;cursor:zoom-in}
+.rxCanvas img.zoom{max-width:none;max-height:none;cursor:zoom-out}
+.rxViewer button:disabled,.rxTools button:disabled{opacity:.4}
+.rxStack .rxMark{font-size:13px;color:var(--soft)}
+.artBanner {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 46%;z-index:-2;pointer-events:none}
+.artWash{display:none}
+@media (min-width:681px){
+  .mast.withArt .artWash{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px);transform:scale(1.09);z-index:-3;opacity:.55;pointer-events:none}
+  .artBanner{left:auto;right:max(0px,calc(50% - 670px));width:auto;max-width:100%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 22% 95%,transparent)}
+}
+.mast.withArt .harbor{display:none}
+.mast.withArt::after{background:linear-gradient(90deg,#06141ff2 0%,#0a1826cb 30%,#0c19243d 68%,#09162232),linear-gradient(0deg,#0817239c,transparent 51%,#06131db5)}
+#expandArt{font-size:13px;color:#f4dfba;margin-top:12px;border-bottom:1px solid #e9bf8180;align-self:flex-start}
+.rxVisual{display:block;position:relative;width:100%;margin:12px 0 18px;text-align:left;overflow:hidden}
+.rxVisual img{width:100%;max-height:265px;object-fit:cover;display:block;border-radius:4px}
+.rxVisual span{display:block;color:var(--lit);font-size:14px;line-height:2}
+@media (max-width:680px){.mast.withArt::after{background:linear-gradient(#06121cc7,transparent 35%,#091a2ae8 75%,#091a2af2)}.artBanner{object-position:69% 40%}}
+</style>
+<link rel="stylesheet" href="/table/desk.css">
+<script src="/table/desk.js"></script>
+</head>
+<body class="standby">
+<header class="mast">
+  <img id="artWash" class="artWash" aria-hidden="true" alt="">
+  <img id="artBanner" class="artBanner" hidden alt="">
+  <svg class="harbor" viewBox="-240 0 2000 340" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#0b2030"/><stop offset=".43" stop-color="#244459"/><stop offset=".68" stop-color="#66808a"/><stop offset="1" stop-color="#264658"/>
+      </linearGradient>
+      <linearGradient id="water" x2="0" y2="1">
+        <stop stop-color="#3e6172"/><stop offset=".3" stop-color="#27485d"/><stop offset="1" stop-color="#0e2537"/>
+      </linearGradient>
+      <radialGradient id="lamp">
+        <stop stop-color="#fff6cf"/><stop offset=".12" stop-color="#ffcf8d" stop-opacity=".88"/>
+        <stop offset=".4" stop-color="#e99f60" stop-opacity=".32"/><stop offset="1" stop-color="#eb974e" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ray">
+        <stop stop-color="#ffd39a" stop-opacity="0"/><stop offset=".7" stop-color="#ffdb9a" stop-opacity=".18"/><stop offset="1" stop-color="#ffe9b8" stop-opacity=".67"/>
+      </linearGradient>
+      <linearGradient id="stone">
+        <stop stop-color="#b39e83"/><stop offset=".2" stop-color="#8e8779"/><stop offset=".61" stop-color="#466170"/><stop offset="1" stop-color="#1f384c"/>
+      </linearGradient>
+      <pattern id="chart" width="112" height="112" patternUnits="userSpaceOnUse">
+        <path d="M0 0H112V112" stroke="#abcad5" stroke-opacity=".11" stroke-width="1"/>
+        <path d="M0 6V0H6M106 0H112V6M0 106V112H6M106 112H112V106" stroke="#bcd5dc" stroke-opacity=".25"/>
+      </pattern>
+      <pattern id="ripples" width="177" height="38" patternUnits="userSpaceOnUse">
+        <path d="M3 4h25m13 0h46m16 4h17m-84 6h20m9 4h37m34-3h33M6 26h14m11 4h57m10-3h17m26 7h12" stroke="#b9d8d8" stroke-opacity=".17" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+    <path fill="url(#sky)" d="M-240 0h2000v340H-240z"/>
+    <g stroke="#9eb9c8" stroke-width=".9" opacity=".26">
+      <circle cx="1020" cy="94" r="165" stroke-dasharray="2 6"/>
+      <circle cx="1020" cy="94" r="169"/>
+      <circle cx="1020" cy="94" r="249" stroke-dasharray="13 7 1 7"/>
+      <path d="M490 225 1263 34m-460-64 420 263M942 221l156-254M607 22l653 114" stroke-dasharray="3 6"/>
+      <path d="M1155-10c-17 37 41 52 52 83s-8 78 49 79 46-36 111-22 57-54 114-63 102 5 129-29M1169-9c-19 37 43 52 52 86s-8 67 35 65 44-36 108-23 55-51 114-62 79 6 112-24M1184-13c-18 40 38 46 51 88s-6 55 22 54 51-32 105-21 62-53 124-60M574 111c71 23 91-51 116-71s61-13 88-65M550 98c88 35 101-48 132-68s54-18 74-44"/>
+    </g>
+    <path fill="url(#chart)" d="M-240 0h2000v240H-240z"/>
+    <g fill="#dfe9e9" opacity=".66">
+      <circle cx="809" cy="60" r="1.2"/><circle cx="909" cy="120" r=".9"/><circle cx="1183" cy="89" r="1.3"/>
+      <circle cx="756" cy="121" r="1"/><circle cx="1080" cy="37" r=".9"/><circle cx="882" cy="38" r="1.4"/>
+      <circle cx="1277" cy="99" r=".8"/><circle cx="1066" cy="158" r="1.3"/><circle cx="957" cy="49" r=".9"/>
+      <path d="m1149 51 1.1 4.6 4.9 1.2-4.9.8-1.1 4.7-1.1-4.7-4.7-.8 4.7-1.2z"/>
+    </g>
+    <path d="M475 200q127-38 181-16t122 7q50-12 86-12 33-1 51 4l77 2-107 6q-113 7-168 25zm583-35q91-15 188-10t224-9l-74 16-209 6z" fill="#a0bac1" opacity=".12"/>
+    <path d="M-240 225H451l156-25 96 8 70-19 47 11 28-2 66 22 167-6 52-18 43 2 103-34 43 4 27-12 33 8 91-19 287 65v58H-240z" fill="#37576a" opacity=".6"/>
+    <path d="M-240 235h745l122-18 48 8 53-12 116 15 38-7 57 12 147-8 26-13 37 3 23-6 27 3 68-18 69 7 55-14 191 19 178-5v64H-240z" fill="#244457" opacity=".85"/>
+    <path d="M-240 235h2000v105H-240z" fill="url(#water)"/>
+    <path d="M-240 235h2000v105H-240z" fill="url(#ripples)"/>
+    <path d="M517 238h342m241 0h126m-460 10h77m20-4h30m-238 18h118m407-5h42m38-7h72m-266 33h78m-338-3h116m-30 13h45" stroke="#a6c6cc" opacity=".3"/>
+    <g fill="#0b2233">
+      <path d="m720 229 10 8h37l10-8-15 1v-7l-9-2-2-6h-3v6h-11v8z"/>
+      <path d="M742 223v-18m0 5 13 13m-13-16-14 21" stroke="#0b2233"/>
+      <path d="M738 224h5v3h-5zm7 0h5v3h-5zm7 0h5v3h-5z" fill="#d8ad7e"/>
+    </g>
+    <path d="m1020 93-618 99V61z" fill="url(#ray)" class="light"/>
+    <g stroke-linejoin="round">
+      <path d="m993 224 14-112h26l14 112z" fill="url(#stone)"/>
+      <path d="m1007 113-4 33h34l-4-33zm-9 73-2 18h48l-2-18z" fill="#823e2b" opacity=".68"/>
+      <path d="m1021 113 2 106h24l-14-106z" fill="#0c273c" opacity=".47"/>
+      <path d="M999 103h42v6h-4l-3 7h-28l-3-7h-4zM1006 104V83h28v21z" fill="#102737"/>
+      <path d="M1000 103V92h7m26 0h7v11m-40-6h40" stroke="#132d3c" stroke-width="1.6"/>
+      <path d="M1002 84q7-8 15-10v-4h6v4q9 2 15 10z" fill="#102536"/>
+      <path d="M1020 71V59m-4 6h8" stroke="#122a3b" stroke-width="1.8"/>
+      <path d="M1009 87h22v14h-22z" fill="#ffda9c"/>
+      <path d="M1014 86v16m12-16v16" stroke="#734b31" stroke-width="2"/>
+      <path d="M1012 137h5v10h-5zm-5 27h5v10h-5zm21 15h5v8h-5z" fill="#152c39"/>
+      <path d="M1009 165h2v7h-2z" fill="#ffd895"/>
+      <path d="M1040 214v-22h41v24z" fill="#685e4c"/>
+      <path d="m1034 193 13-15h33l13 15zM1071 193h11v23h-11z" fill="#142b39"/>
+      <path d="M1046 199h7v8h-7zm12 0h7v8h-7z" fill="#f7bf7a"/>
+      <path d="M920 244l24-10 5-7 20-5 4-8 27-4 19 3 15-4 16 3 27-3 18 7 18-6 13 5 12-3 18 8 23-4 32 9 46 5 28 22H902z" fill="#122c3b"/>
+      <path d="m952 231 24-13 30-4 27 3-23 6-17-2-8 6-15-1-12 6zm79-11 25-3 12 4-14 2-6-3-8 3z" fill="#5b6767" opacity=".7"/>
+      <path d="m848 265 36-11 21 1 31-16 19 2 14-8 31 1 21-10 17 11 20-3 23-10 23 4 18-6 17 5 15-7 21 5 21 1 24 11 81 4 195 42-424-3-87-13z" fill="#0b2233"/>
+      <path d="m823 278 41-12 39-4 29 3 12-6 26 1 34-10 15-4 28 1 9-7 28 5 48-2 21-9 76 6 64 18 93 3 98 24 276-30v85H1188l-55-22-126-15-30-11-142-8z" fill="#091c2b"/>
+      <path d="M760 290q94-9 136-5t64 0m-118-12 65-3 25-5m-170 48 144-5 79 1m-174-52 52-1m164 21 89 7" stroke="#85a5b4" opacity=".25"/>
+      <path d="M972 293h34m-43 3h23m12 3h35m-123 7h74m5 5h39m-57 6h18m29 2h42m-73 7h25m-53 3h16" stroke="#edb071" stroke-width="1.6" opacity=".41"/>
+    </g>
+    <circle cx="1020" cy="94" r="79" fill="url(#lamp)" class="light"/>
+    <circle cx="1020" cy="94" r="4" fill="#fffae3"/>
+  </svg>
+  <div class="wrap top">
+    <div class="identity">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2 29 10v12L16 30 3 22V10z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="m9 22 7-16v13zm9-12 6 12-6-3zM10 24h13" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+      </svg>
+      <strong>RuxiAI</strong><span>剧本预览</span>
+    </div>
+    <div id="connection" class="connection" role="status">连接中</div>
+  </div>
+  <div class="wrap intro">
+    <h1 id="title">正在进入游戏</h1>
+    <p id="summary" hidden></p><button type="button" id="expandArt" hidden>查看完整画面</button>
+    <noscript>请在浏览器里启用 JavaScript，再打开你的游戏链接。</noscript>
+  </div>
+</header>
+<main class="wrap" id="desk" hidden>
+  <div class="reading" id="reading">
+    <article aria-labelledby="sceneTitle">
+      <div class="eyebrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/><path d="m12 0 1.8 10.2L24 12l-10.2 1.8L12 24l-1.8-10.2L0 12l10.2-1.8z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span id="round"></span>
+      </div>
+      <h2 id="sceneTitle" aria-live="polite"></h2>
+      <div id="consequences" aria-live="polite"></div>
+      <p id="sceneText" class="prose"></p>
+      <section id="tabletop"></section>
+      <div id="roles" class="rxTools"></div><div id="gameInfo" class="rxStack"></div><div id="publicArt"></div><div id="publicPapers" class="rxStack"></div><div id="past" class="rxStack"></div>
+      <fieldset id="ballot" hidden>
+        <legend>选择你的投票对象</legend>
+        <p id="decisionRule" class="rxMark" hidden></p>
+        <div id="choices"></div>
+      </fieldset>
+    </article>
+    <aside aria-labelledby="roleLabel">
+      <div class="privacy">
+        <div class="eyebrow" id="roleLabel">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+            <rect x="3.5" y="8" width="13" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v2.5" stroke-linecap="round"/>
+          </svg>我的角色
+        </div>
+        <button class="toggle" id="toggle" type="button" aria-expanded="true" aria-controls="secret">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.1"/><path class="slash" d="m3 3 18 18"/>
+          </svg>
+          <span id="toggleText">隐藏</span>
+        </button>
+      </div>
+      <div id="secret">
+        <div id="seatPortraits" hidden></div>
+        <h3 id="roleName"></h3>
+        <div id="hand"></div>
+        <p class="prose" id="brief"></p><div id="castRoster"></div><div id="privateArt"></div><div id="privatePapers" class="rxStack"></div><div id="notebook" class="rxStack"></div>
+        <div id="clue">
+          <h3>私密线索</h3>
+          <p class="prose" id="clueText"></p>
+        </div>
+      </div>
+      <p id="covered" hidden>身份和私密线索已隐藏。</p>
+    </aside>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+  <div class="actions" id="actions">
+    <div id="tableTools"></div>
+    <div class="count">
+      <span id="count" role="status"></span>
+      <progress id="progress" aria-labelledby="count" value="0" max="1"></progress>
+    </div>
+    <button id="submit" class="primary" type="button" disabled>
+      <span id="buttonText"></span>
+      <svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 10h17m-6-6 6 6-6 6"/>
+      </svg>
+    </button>
+  </div>
+</main>
+<dialog id="viewer" class="rxViewer" aria-label="材料阅读器">
+  <header><strong id="imageTitle"></strong><nav>
+    <button id="prevImage" type="button">上一页</button><button id="nextImage" type="button">下一页</button>
+    <button id="zoomImage" type="button">缩放</button><button id="closeImage" type="button">关闭</button>
+  </nav></header>
+  <div class="rxCanvas" id="canvas"></div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const put = (id, value) => {
+    const node = byId(id);
+    const text = String(value ?? '');
+    if (node.textContent !== text) node.textContent = text;
+  };
+  const room = location.pathname.match(/^\/play\/([A-Z2-9]{10})$/)?.[1];
+  const key = room ? 'rx3.seat.'+room : 'ruxi.preview.seat';
+  const fragment = location.hash;
+  let token = '';
+  if(room){
+    try{token=localStorage.getItem(key)||''}catch{}
+    const home=document.createElement('a');
+    home.textContent='返回房间';home.href='/#room='+room;home.style.color='inherit';
+    document.querySelector('.identity span').replaceChildren(home);
+    document.querySelector('.identity span').style.pointerEvents='auto';
+    if(!token){location.replace('/#join='+room);return}
+  }else if (fragment) {
+    token = new URLSearchParams(fragment.slice(1)).get('seat') || '';
+    try {
+      sessionStorage.removeItem(key);
+      if (token) sessionStorage.setItem(key, token);
+    } catch { /* Storage may be disabled. Keep the seat only in memory. */ }
+    history.replaceState(null, '', location.pathname + location.search);
+  } else {
+    try { token = sessionStorage.getItem(key) || ''; } catch {}
+  }
+  window.addEventListener('hashchange', () => { if (location.hash) location.reload(); });
+
+  let state = null;
+  let choice = null;
+  let online = false;
+  let sending = false;
+  let cooldown = false;
+  let requestId = 0;
+  let active = null;
+  let timer;
+
+  function connection(text, ready) {
+    online = ready;
+    put('connection', text);
+    byId('connection').classList.toggle('online', ready);
+  }
+
+  function notice(text) {
+    put('notice', text);
+    byId('notice').hidden = !text;
+  }
+
+  function leave(title, message) {
+    clearTimeout(timer);
+    if(byId('viewer').open)byId('viewer').close();
+    window.deskUI?.clear();
+    releasePortraits();
+    for(const id of ['roles','gameInfo','publicPapers','privatePapers','past','notebook','members','hand','tabletop','tableTools'])byId(id)?.replaceChildren();
+    clearArt();
+    token = '';
+    state = null;
+    choice = null;
+    try { sessionStorage.removeItem(key); } catch {}
+    byId('desk').hidden = true;
+    document.body.classList.add('standby');
+    document.title = '剧本预览 · RuxiAI';
+    for (const id of ['roleName', 'brief', 'clueText', 'sceneTitle', 'sceneText', 'choices', 'notice']) put(id, '');
+    connection('未加入', false);
+    put('title', title);
+    put('summary', message);
+    byId('summary').hidden = false;
+  }
+
+  function controls() {
+    if (!state) return;
+    const vote = state.phase === 'vote'||!!state.cue?.accuse||!!state.decision;
+    const end = state.phase === 'end';
+    const locked = end || !online || sending || cooldown || state.committed;
+    byId('actions').hidden = end || state.phase==='assign';
+    for(const button of document.querySelectorAll('#roles button:not([data-taken],.castZoom),#hint,.rxMove,.tableAction'))button.disabled=sending||!online||cooldown;
+    byId('ballot').hidden = !vote;
+    byId('ballot').disabled = locked;
+    byId('submit').disabled = locked || Boolean(state.search?.remaining || state.board?.blocker || state.cue?.blocker) || (vote && choice === null);
+    if (end) return;
+    put('count', state.count + ' / ' + state.players + ' 人' + (state.decision?'已选择':vote ? '已投票' : '已读完'));
+    byId('progress').max = state.players;
+    byId('progress').value = state.count;
+    let label = vote ? '确认投票' : state.questions?.length ? '我已讨论完毕' : '我已读完';
+    if(state.finalReviewNext&&!vote)label='确认完成，进入复盘';
+    if(state.cue?.accuse)label='提交指认';
+    if(state.decision)label='确定行动';
+    if(state.cue?.blocker)label=state.cue.blocker;
+    if(state.search?.remaining)label='还有 '+state.search.remaining+' 处待搜证';
+    if(state.board?.blocker)label=state.board.blocker;
+    if (state.committed) label = '等待其他玩家';
+    if (sending) label = '提交中…';
+    if (!online) label = '正在同步…';
+    put('buttonText', label);
+  }
+
+  function renderChoices(options) {
+    const list = byId('choices');
+    list.textContent = '';
+    for (const option of options) {
+      const row = document.createElement('label');
+      row.className = 'choice';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'vote';
+      input.checked = choice === option.id;
+      input.addEventListener('change', () => {
+        if (input.checked) {
+          choice = option.id;
+          controls();
+        }
+      });
+      const caption = document.createElement('span');
+      caption.textContent = option.label;
+      row.append(input, caption);
+      list.append(row);
+    }
+  }
+
+  function add(parent,tag,text,cls=''){
+    const node=document.createElement(tag);node.className=cls;
+    if(text)node.textContent=text;
+    parent.append(node);return node;
+  }
+  function button(parent,label,fn,cls=''){
+    const el=add(parent,'button',label,cls);el.type='button';el.addEventListener('click',fn);return el;
+  }
+  const viewer=byId('viewer'),canvas=byId('canvas');
+  let paper=null,number=0,objectURL='',imageCall=0;
+  // Fixed public portraits stay bound to the same role across scene-art changes.
+  // Share the in-flight request as well as the decoded URL with the full-size viewer.
+  const portraitMedia=new Map();
+  function releasePortraits(keep=new Set()){
+    for(const [id,entry] of portraitMedia){
+      if(keep.has(id))continue;
+      portraitMedia.delete(id);
+      entry.controller.abort();
+      if(entry.url){URL.revokeObjectURL(entry.url);entry.url=''}
+    }
+    if(paper?.portrait&&!keep.has(paper.pages[0])&&viewer.open)viewer.close();
+  }
+  window.addEventListener('pagehide',event=>{if(!event.persisted)releasePortraits()});
+  function fixedPortraits(next){
+    const ids=new Map();
+    for(const a of next.art||[]){
+      if(a.use!=='portrait'||a.scope!=='table'||a.act!==0||!a.subject||!/^[a-z][a-z0-9_-]{0,31}$/.test(a.id))continue;
+      if(next.roster?.some(r=>r.id===a.subject&&r.portrait===a.id))ids.set(a.subject,a.id);
+    }
+    releasePortraits(new Set(ids.values()));
+    return ids;
+  }
+  function portraitURL(id){
+    const prior=portraitMedia.get(id);
+    if(prior)return prior.ready;
+    const entry={controller:new AbortController()};
+    portraitMedia.set(id,entry);
+    entry.ready=(async()=>{
+      try{
+        const response=await fetch('/media/'+id,{headers:{Authorization:'Bearer '+token},redirect:'error',
+          credentials:'omit',cache:'no-store',signal:entry.controller.signal});
+        if(!response.ok)throw Error();
+        const blob=await response.blob();
+        if(portraitMedia.get(id)!==entry)return null;
+        entry.url=URL.createObjectURL(blob);
+        const test=new Image();test.src=entry.url;
+        await test.decode();
+        return portraitMedia.get(id)===entry?entry.url:null;
+      }catch{
+        if(entry.url){URL.revokeObjectURL(entry.url);entry.url=''}
+        return null;
+      }
+    })();
+    return entry.ready;
+  }
+  function clearImage(){if(objectURL)URL.revokeObjectURL(objectURL);objectURL='';canvas.replaceChildren()}
+  async function pageImage(p,k){
+    const id=++imageCall;clearImage();paper=p;number=k;
+    put('imageTitle',p.portrait?p.title:p.title+' · '+(k+1)+' / '+p.pages.length);
+    viewer.classList.toggle('portraitViewer',!!p.portrait);
+    byId('prevImage').hidden=byId('nextImage').hidden=!!p.portrait;
+    byId('prevImage').disabled=k===0;byId('nextImage').disabled=k===p.pages.length-1;
+    if(!viewer.open)viewer.showModal();
+    put('canvas','正在读取…');
+    try{
+      let blob,url;
+      if(p.portrait){
+        url=await portraitURL(p.pages[k]);
+        if(!url)throw Error();
+      }else{
+        const r=await fetch('/media/'+p.pages[k],{headers:{Authorization:'Bearer '+token},redirect:'error',credentials:'omit',cache:'no-store'});
+        if(!r.ok)throw Error();
+        blob=await r.blob();
+      }
+      if(id!==imageCall)return;
+      clearImage();
+      const img=add(canvas,'img');img.alt=p.portrait?p.title:p.title+' 第 '+(k+1)+' 页';
+      if(!url)url=objectURL=URL.createObjectURL(blob);
+      img.src=url;
+      img.addEventListener('error',()=>{if(id===imageCall)put('canvas','图片打不开，请联系主持人。')});
+      img.addEventListener('click',()=>img.classList.toggle('zoom'));
+      canvas.scrollTop=0;canvas.scrollLeft=0;
+    }catch{if(id===imageCall)put('canvas','暂时打不开这份材料，请稍后重试。')}
+  }
+  byId('closeImage').onclick=()=>viewer.close();
+  viewer.onclose=()=>{imageCall++;clearImage();paper=null};
+  byId('prevImage').onclick=()=>pageImage(paper,number-1);
+  byId('nextImage').onclick=()=>pageImage(paper,number+1);
+  byId('zoomImage').onclick=()=>canvas.querySelector('img')?.classList.toggle('zoom');
+  let artKey='',artRev=0;
+  const artBlobs=new Set();
+  function clearArt(){
+    artRev++;artKey='';
+    byId('tabletop').style.removeProperty('--back');
+    for(const src of artBlobs)URL.revokeObjectURL(src);
+    artBlobs.clear();
+    byId('artBanner').hidden=true;byId('artBanner').removeAttribute('src');
+    byId('artWash').removeAttribute('src');
+    byId('expandArt').hidden=true;byId('expandArt').onclick=null;
+    document.querySelector('.mast').classList.remove('withArt');
+    for(const id of ['publicArt','privateArt'])byId(id).replaceChildren();
+  }
+  function drawArt(next){
+    // Legacy / NPC illustrations stay in their original, time-gated art shelves.
+    const art=(next.art||[]).filter(x=>x.use!=='portrait'||(!x.subject&&next.phase!=='assign'&&
+      x.act>0&&x.act<=next.round));
+    const ordered=art.filter(x=>x.use==='scene').sort((a,b)=>b.act-a.act);
+    const fallback=room&&['post','signal','fog'].includes(next.theme)?{theme:next.theme,label:next.title}:null;
+    const banner=ordered[0]||art.find(x=>x.use==='cover')||fallback;
+    const customBack=art.filter(x=>x.use==='back').sort((a,b)=>b.act-a.act)[0];
+    const signal=JSON.stringify([art,next.theme]);
+    if(signal===artKey)return;
+    clearArt();artKey=signal;const rev=artRev;
+    async function paint(item,image){
+      try {
+        const res=await fetch(item.theme?'/'+item.theme+'.webp':'/media/'+item.id,{headers:item.theme?{}:{Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',redirect:'error'});
+        if(!res.ok)throw Error('asset');
+        const blob=await res.blob();if(rev!==artRev)return;
+        const url=URL.createObjectURL(blob);artBlobs.add(url);image.src=url;
+        await image.decode();if(rev!==artRev)return;
+        image.hidden=false;
+        if(item===customBack)byId('tabletop').style.setProperty('--back','url("'+url+'")');
+        if(image===byId('artBanner')){
+          byId('artWash').src=url;
+          document.querySelector('.mast').classList.add('withArt');
+        }
+      }catch{if(rev===artRev){artKey='';notice('图片没加载出来，正在重试。')}}
+    }
+    if(banner&&banner===fallback){
+      const fill=byId('artBanner');fill.alt=next.title;paint(banner,fill);
+    }
+    for(const item of art){
+      const open=()=>pageImage({title:item.label,pages:[item.id]},0);
+      if(item===banner){
+        const fill=byId('artBanner');fill.alt=item.label;paint(item,fill);
+        const more=byId('expandArt');more.hidden=false;more.onclick=open;
+      }else if(item.use!=='scene'&&item.use!=='cover'){
+        const spot=byId(item.scope==='table'?'publicArt':'privateArt');
+        const link=button(spot,'',open,'rxVisual');const img=add(link,'img');img.alt=item.label;img.hidden=true;
+        add(link,'span',item.label+' · 放大查看');paint(item,img);
+      }
+    }
+  }
+  function renderDesk(next,transition){
+    const roleBox=byId('roles'),info=byId('gameInfo'),past=byId('past');
+    roleBox.replaceChildren();info.replaceChildren();past.replaceChildren();
+    const outcome=byId('consequences');
+    outcome.replaceChildren();
+    for(const x of next.trail||[])if(x.act+1===next.round&&next.phase==='read'){
+      add(outcome,'small','上一幕 · '+x.label);
+      add(outcome,'p',x.text);
+    }
+    for(const x of next.echo||[])if(x.act===next.round&&next.phase==='read'){
+      add(outcome,'small','第 '+x.source+' 幕留下的线索');
+      add(outcome,'p',x.text);
+    }
+    for(const r of next.available)button(roleBox,r.name,()=>sync({action:'claim',choice:r.id,version:state.version}));
+    if(next.phase==='assign'&&!next.available.length)add(roleBox,'p','等其他玩家先选好角色。','prose');
+    if(next.minutes)add(info,'p','建议用时 '+next.minutes+' 分钟 · '+(next.decision?'选定行动后继续':'所有人确认后继续'),'rxMark');
+    if(next.search){
+      const {spots,left,remaining}=next.search;
+      add(info,'h3','现场搜证');
+      add(info,'p',remaining?'你还可调查 '+left+' 处。搜完所有地点后继续。你可以自己决定是否公开证物。':'全桌搜证完成。看看手里的线索，再和大家讨论。','rxMark');
+      const row=add(info,'div','','rxTools');
+      for(const spot of spots){
+        if(spot.seat||!left){
+          const b=button(row,spot.label+(spot.seat?' · '+spot.seat+' 号已查':''),()=>{},'rxSoft');
+          b.disabled=true;b.style.opacity='.65';
+        }else button(row,spot.label,()=>sync({action:'search',choice:spot.choice,version:next.version}),'rxSoft rxMove');
+      }
+    }
+    if(next.questions.length)add(info,'h3','本轮讨论');
+    next.questions.forEach((q,i)=>add(info,'p',(i+1)+' · '+q));
+    next.hints.forEach((h,i)=>add(info,'p','提示 '+(i+1)+'　'+h));
+    if(next.canHint)button(info,'向全桌揭示一条提示',()=>sync({action:'hint',version:state.version}),'rxSoft').id='hint';
+    for(const [id,pub] of [['publicPapers',true],['privatePapers',false]]){
+      const shelf=byId(id);
+      const opened=new Set([...shelf.querySelectorAll('details[open]')].map(d=>d.dataset.ref));
+      shelf.replaceChildren();
+      const papers=next.handouts.filter(p=>(p.scope==='table')===pub);
+      if(papers.length)add(shelf,'h3',pub?'全桌材料':'我的材料');
+      for(const p of papers){
+        const box=add(shelf,'details');box.dataset.ref=p.id;box.open=opened.has(p.id);
+        add(box,'summary',p.title+(p.pages.length?' · '+p.pages.length+' 页':''));
+        if(p.pages.length)button(box,'阅读原件',()=>pageImage(p,0),'rxSoft');
+        if(p.text)add(box,'p',p.text);
+        if(p.scope==='finder'&&next.phase==='read')button(box,'向全桌公开',()=>{
+          if(confirm('要让所有人看到这份证物吗？公开后不能收回。'))sync({action:'share',choice:p.id,version:next.version});
+        },'rxSoft rxMove');
+      }
+    }
+    if(next.history.length){
+      const box=add(past,'details');add(box,'summary','回顾之前的剧情');
+      next.history.forEach((a,index)=>{
+        add(box,'h3',a.title);add(box,'p',a.text);
+        const picked=next.trail?.find(d=>d.act===index+1);
+        if(picked){add(box,'h3','所选行动 · '+picked.label);add(box,'p',picked.text)}
+        for(const e of next.echo||[])if(e.act===index+1)add(box,'p','后续线索 · '+e.text);
+        for(const x of a.questions)add(box,'p',x);
+        for(const x of a.hints)add(box,'p','已看过的提示 · '+x);
+      });
+    }
+    if(next.phase!=='assign'&&!byId('notebook').childElementCount){
+      const box=add(byId('notebook'),'details');add(box,'summary',room?'个人笔记 · 保存在本机':'个人笔记 · 仅本标签页');
+      const notes=add(box,'textarea','','rxNotes');notes.maxLength=5000;
+      notes.placeholder='记下可疑的细节、时间和你的猜想…';
+      const k='ruxi-notes-'+token;
+      try{notes.value=(room?localStorage:sessionStorage).getItem(k)||''}catch{}
+      notes.oninput=()=>{try{(room?localStorage:sessionStorage).setItem(k,notes.value)}catch{}};
+    }
+  }
+
+  function display(next) {
+    const previous = state;
+    const transition = !previous || ['phase', 'round', 'ballot'].some(k => previous[k] !== next[k]);
+    const optionsChanged = transition || previous.options.length !== next.options.length ||
+      next.options.some((o, i) => o.id !== previous.options[i].id || o.label !== previous.options[i].label);
+    if (transition || !next.options.some(o => o.id === choice)) choice = null;
+    if(next.decision?.mine)choice=next.decision.mine;
+    state = next;
+    if (!online || transition) notice('');
+    connection('已连接', true);
+    document.body.classList.remove('standby');
+    byId('desk').hidden = false;
+    document.title = next.title + ' · RuxiAI';
+    put('title', next.title);
+    put('summary', next.summary);
+    byId('summary').hidden = !next.summary;
+    const end = next.phase === 'end';
+    const vote = next.phase === 'vote'||!!next.cue?.accuse||!!next.decision;
+    const scene = end && next.ending ? next.ending : next.scene;
+    put('round', next.phase==='assign'?'已分配 '+next.assigned+' / '+next.roleCount+' 个角色':end ? '已结案' : next.phase==='vote' ? '第 ' + next.ballot + ' 轮投票' : '第 ' + next.round + ' / ' + next.total + ' 幕');
+    put('sceneTitle', scene.title);
+    put('sceneText', scene.text);
+    if(next.radio&&next.board)put('sceneText',scene.text.replaceAll('\n\n','\n'));
+    if(!next.radio||!previous||next.version!==previous.version)put('roleName',next.role.name);
+    const portraits=fixedPortraits(next);
+    if(room&&next.members&&!portraits.size){
+      let members=byId('members');
+      if(!members){
+        members=add(document.querySelector('aside'),'details','','rxStack');members.id='members';
+        add(members,'summary','玩家名单 · 我是 '+next.seatNumber+' 号');
+        next.members.forEach((name,i)=>add(members,'p',(i+1)+' 号　'+name));
+      }
+    }
+    put('brief', next.role.brief);
+    put('clueText', next.scene.private);
+    byId('clue').hidden = !next.scene.private;
+    drawArt(next);
+    if(!previous||next.version!==previous.version){
+      if(next.handouts)renderDesk(next,transition);
+      window.deskUI?.update(next,previous,{send:sync,token,room,notice,transition,portraits,
+        portraitURL:role=>portraitURL(portraits.get(role.id)),
+        showPortrait:role=>pageImage({title:role.name+' · 角色立绘',pages:[portraits.get(role.id)],portrait:true},0)});
+    }
+    byId('decisionRule').hidden=!next.decision;
+    byId('ballot').classList.toggle('decision',!!next.decision);
+    if(next.decision){
+      byId('ballot').querySelector('legend').textContent=next.decision.question;
+      put('decisionRule',next.players===1?'确认后，下一幕就能看到结果。':'每人暗投一票。按得票最多的选项行动，最高票并列时会触发另一种结果。');
+    }
+    if (optionsChanged) renderChoices(vote ? next.options : []);
+    if (transition) {
+      const reading = byId('reading');
+      reading.classList.remove('arrive');
+      requestAnimationFrame(() => reading.classList.add('arrive'));
+      if (previous && reading.getBoundingClientRect().top < 0) reading.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  // A submission supersedes the current poll. Only the newest request can update this seat.
+  async function sync(action) {
+    if (!token || sending) return;
+    clearTimeout(timer);
+    const id = ++requestId;
+    if (active) active.abort();
+    const controller = new AbortController();
+    active = controller;
+    const timeout = setTimeout(() => controller.abort(), 8500);
+    let delay = room ? 180 : 1700;
+    sending = Boolean(action);
+    if (sending) {
+      notice('');
+      controls();
+    }
+    try {
+      const headers = { Authorization: 'Bearer ' + token };
+      if (action) headers['Content-Type'] = 'application/json';
+      const response = await fetch(action ? '/action' : room && state && online ? '/state?since='+state.version : '/state', {
+        method: action ? 'POST' : 'GET',
+        headers,
+        body: action ? JSON.stringify(action) : undefined,
+        credentials: 'omit',
+        cache: 'no-store',
+        redirect: 'error',
+        signal: controller.signal
+      });
+      if (id !== requestId) return;
+      if (response.status === 204) return;
+      if(room && (response.status===401 || response.status===410)){
+        try{localStorage.removeItem(key);localStorage.removeItem('ruxi-notes-'+token)}catch{}
+        leave('本局已关闭','请返回大厅或联系房主。');return;
+      }
+      if(room && response.status===425){location.replace('/#room='+room);return}
+      if (response.status === 401) {
+        leave('席位链接已失效', '请联系主持人，换一个新的游戏链接。');
+        return;
+      }
+      if (response.status === 409) {
+        connection('同步中', false);
+        notice('进度有变化，正在同步。');
+        delay = 0;
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const next = await response.json();
+      if (id !== requestId) return;
+      if (!Number.isInteger(next.version) || (state && next.version < state.version)) throw new Error();
+      display(next);
+      if (action) {
+        cooldown = true;
+        setTimeout(() => { cooldown = false; controls(); }, 550);
+      }
+    } catch {
+      if (id !== requestId) return;
+      connection('重连中', false);
+      if(room)delay=1800;
+      if (state) {
+        notice(action ? '还没收到提交结果，正在同步进度。' : '暂时无法连接，正在自动重试。');
+      } else {
+        put('title', '正在重新连接');
+        put('summary', '请确认主持设备上的游戏还开着。连上后会自动回到剧本。');
+        byId('summary').hidden = false;
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (id === requestId) {
+        active = null;
+        sending = false;
+        controls();
+        if (token) timer = setTimeout(() => sync(), delay);
+      }
+    }
+  }
+
+  byId('toggle').addEventListener('click', () => {
+    const show = byId('secret').hidden;
+    byId('secret').hidden = !show;
+    byId('covered').hidden = show;
+    document.body.classList.toggle('rolesCovered',!show);
+    if(!show){
+      if(viewer.open)viewer.close();
+      window.deskUI?.conceal();
+    }
+    byId('toggle').setAttribute('aria-expanded', String(show));
+    put('toggleText', show ? '隐藏' : '显示');
+  });
+  byId('submit').addEventListener('click', () => {
+    if (!state || byId('submit').disabled || state.committed || !online || sending || cooldown) return;
+    const { version, phase } = state;
+    if (phase === 'read'&&state.decision) sync({version,action:'decide',choice});
+    else if (phase === 'read'&&state.cue?.accuse) sync({version,action:'accuse',choice});
+    else if (phase === 'read') sync({ version, action: 'ready' });
+    if (phase === 'vote' && choice !== null) sync({ version, action: 'vote', choice });
+  });
+
+  if (token) sync();
+  else leave('还没进入游戏', '请打开主持人发给你的完整链接。每个人的链接都不一样。');
+})();
+</script>
+</body>
+</html>

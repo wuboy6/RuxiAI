@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c1b"><title>剧本库 · 入戏</title>
+<link rel="stylesheet" href="/site.css"><script src="/site.js" defer></script>
+</head><body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-mark" viewBox="0 0 40 40"><path d="M20 3 36 12 33 29 20 37 7 29 4 12ZM4 12l16 25 16-25M10 9l10 28L30 9M15 6l5 31 5-31M7 28h26"/><path d="M14 25a6 6 0 0 1 12 0" fill="currentColor"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l5 2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M11 4h9v16h-9M3 12h12m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-7 5-5 5 5"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-6 14-6 14 0v2m-1-15c5 0 5 7 0 7m3 2q4 1 4 6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></symbol>
+</svg>
+<div class="backdrop"><img id="art" alt=""></div>
+<header class="bar bound">
+<a href="/" class="logo" aria-label="入戏 RuxiAI"><svg><use href="#i-mark"/></svg><strong>入戏</strong><span>RuxiAI</span></a>
+<nav><a href="/" class="here" id="libraryLink">剧本库</a><button id="roomsBtn">我的房间<span id="number"></span></button></nav>
+<div class="utility"><span id="network"></span><a id="studioLink" href="/studio" hidden aria-label="创作台"><svg><use href="#i-book"/></svg>创作台</a><button id="toolsBtn" hidden aria-label="导入剧本"><svg><use href="#i-up"/></svg>导入剧本</button></div>
+</header>
+<main id="library" hidden>
+<div class="feature bound"><div id="intro">
+<div id="edition" class="kicker"></div>
+<h1 id="title"></h1><img id="lettering" src="/radio-title.webp" alt="" hidden>
+<div class="meta" id="meta"><span><svg><use href="#i-people"/></svg><b id="players"></b></span><span id="duration"><svg><use href="#i-clock"/></svg><b id="minutes"></b></span><span><svg><use href="#i-book"/></svg><b id="acts"></b></span><span id="mode"></span></div>
+<p id="summary"></p>
+<div class="calls"><button class="main" id="create"><span>创建房间</span><svg><use href="#i-arrow"/></svg></button><button id="joinBtn"><svg><use href="#i-in"/></svg>加入房间</button></div>
+</div></div>
+<section class="shelf bound" id="shelf">
+<div class="row"><h2>剧目选集</h2><div class="line"></div><span id="counter"></span>
+<button aria-label="上一个剧本" id="prev"><svg><use href="#i-next"/></svg></button>
+<button aria-label="下一个剧本" id="next"><svg><use href="#i-next"/></svg></button></div>
+<div id="books"></div>
+</section></main>
+<section id="lobby" hidden class="bound">
+<div class="kicker" id="roomKicker"></div>
+<h1 id="roomTitle"></h1>
+<div class="split"><section>
+<div class="row"><h2 id="seatHeading"></h2><span id="occupied"></span></div>
+<ol id="seats"></ol>
+<div class="calls"><button class="main" id="start" disabled>等待入座</button><button id="exit"></button></div>
+<p class="muted" id="roomTip"></p>
+</section>
+<section id="share" hidden>
+<h2 id="inviteTitle">邀请同伴</h2>
+<img id="qr" alt="手机连上同一局域网后，扫码加入房间">
+<button id="copyCode" aria-label="复制邀请码"><span id="code"></span><svg><use href="#i-copy"/></svg></button>
+<p id="inviteTip"></p>
+<button class="link" id="copyLink">复制邀请链接</button>
+</section></div></section>
+<dialog id="modal"><button id="cancel" aria-label="关闭">×</button><div id="content"></div><p role="alert" id="error"></p></dialog>
+<div role="status" id="toast" hidden></div>
+<noscript>请先在浏览器中启用 JavaScript，再打开剧本库。</noscript>
+</body></html>

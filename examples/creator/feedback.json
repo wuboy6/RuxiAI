@@ -1,0 +1,29 @@
+{
+  "receipt": {
+    "submissionId": "sub_fixture_01",
+    "workId": "wrk_fixture_01",
+    "work": "example.signal-room",
+    "revision": 1,
+    "format": "ruxi.pack/0.2",
+    "sha256": "9ccf19829e2b28e608b1345df1027275b1dc9bcba221b76278430ddc3e3d4942",
+    "status": "published",
+    "receivedAt": "2026-12-01T12:00:00Z",
+    "updatedAt": "2026-12-02T12:00:00Z",
+    "issues": []
+  },
+  "feedback": {
+    "workId": "wrk_fixture_01",
+    "items": [
+      {
+        "revision": 1,
+        "snapshotId": "agg_fixture_01",
+        "topics": [
+          {"code":"flow","act":1,"countBand":"10-19","summary":"交换各自的值班记录后，部分玩家不清楚何时可以确认。"},
+          {"code":"clue","act":2,"countBand":"5-9","summary":"希望在直接提示方向前，先有一条不揭底的核对提醒。"},
+          {"code":"suggestion","countBand":"5-9","summary":"玩家想在复盘时核对自己的首次判断。"}
+        ]
+      }
+    ],
+    "nextCursor": null
+  }
+}

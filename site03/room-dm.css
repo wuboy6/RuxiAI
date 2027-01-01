@@ -1,0 +1,36 @@
+/* The host's marginalia share the existing green felt, paper and brass palette. */
+.rxHost:empty{display:none}
+.rxHost{margin:22px 0;padding:14px 0 8px;border-block:1px solid var(--rule);color:var(--ink);font-size:15px;line-height:1.7;overflow-wrap:anywhere;min-width:0}
+.rxHost .dmHeading{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--lit);font-size:13px;font-weight:650;letter-spacing:.13em}
+.rxHost .dmHeading:before{content:"";width:6px;height:6px;background:var(--lit);transform:rotate(45deg);flex:none;margin:0 4px 0 1px}
+.rxHost .dmHeading:after{content:"";flex:1}
+.rxHost .dmHeading button{order:2}
+.rxHost .dmVoice{font:500 17px/1.8 "Songti SC","STSong","SimSun",serif;color:var(--ink);margin:6px 0 10px}
+.rxHost .dmQuote{border-left:2px solid var(--lit);padding:1px 0 1px 11px;margin:6px 0 14px;white-space:pre-line;font-size:14px;color:#f6e8cc;line-height:1.75}
+.rxHost details{margin:0;padding:0;border:0;background:none}
+.rxHost details+details{border-top:1px solid var(--rule)}
+.rxHost summary{cursor:pointer;color:#efd2a5;font-size:14px;padding:9px 0;line-height:1.65}
+.rxHost .dmNote,.rxHost .dmStatus{color:#bed1c4;font-size:13px;line-height:1.6;margin:5px 0}
+.rxHost .dmStatus{color:var(--lit)}
+.rxHost .dmStatus:empty{display:none}
+.rxHost button{font:inherit;font-size:14px;font-weight:550;letter-spacing:.02em;background:transparent;padding:5px 0;border:0;border-radius:1px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#e8c08480;color:var(--lit);cursor:pointer;min-height:35px}
+.rxHost button:hover,.rxHost summary:hover{color:#fff5de}
+.rxHost button:disabled{opacity:.54;cursor:wait}
+.rxHost[aria-busy=true] .dmStatus{letter-spacing:.03em}
+.rxHost .dmButtons{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.rxHost button.dmPrimary{padding:8px 13px;background:#f0d8ab;color:#24291f;text-decoration:none}
+.rxHost button.dmPrimary:hover{background:#ffe9c4;color:#191f18}
+.rxPersonal{margin-top:16px;font-size:14px}
+.rxPersonal .dmVoice{font-size:16px}
+.rxPersonal textarea{display:block;width:100%;resize:vertical;min-height:76px;padding:10px 12px;border:1px solid #eed8b240;background:#0c1a19b0;color:var(--ink);border-radius:2px;font:inherit;line-height:1.6}
+.rxPersonal textarea:focus{outline:1px solid var(--lit);outline-offset:2px}
+.rxPersonal textarea::placeholder{color:#a4b5ac}
+.rxPersonal .dmCheck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.65;color:#ebdec2;margin:12px 0 6px;cursor:pointer}
+.rxPersonal .dmCheck[hidden]{display:none}
+.rxPersonal input[type=checkbox]{width:16px;height:16px;accent-color:#e6c17f;margin:3px 0 0;flex:none}
+@media (pointer:coarse){.rxHost button,.rxHost summary{min-height:44px}.rxPersonal textarea{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){
+ .rxHost .dmVoice,.rxHost .dmQuote{animation:dmIn .22s ease-out both}
+ .rxHost button{transition:background-color .15s,color .15s}
+ @keyframes dmIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+}

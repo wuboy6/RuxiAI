@@ -1,0 +1,58 @@
+{
+  "base": {
+    "id": "example.signal-room", "revision": 1,
+    "sha256": "9ccf19829e2b28e608b1345df1027275b1dc9bcba221b76278430ddc3e3d4942"
+  },
+  "nodes": [
+    {
+      "id": "opening", "act": 1, "channel": "table", "trigger": "enter", "recall": [],
+      "task": "提醒各位把读数和时钟来源分开记录，暂不判断责任。",
+      "options": {
+        "default": {"line": "先记下你看到的现象和读数来自哪只钟。", "needs": []}
+      }
+    },
+    {
+      "id": "interview", "act": 1, "channel": "per_role", "trigger": "request", "recall": [],
+      "task": "核实各自亲眼见到的现象和记录来源。如有必要只追问一次。",
+      "targets": {
+        "watch": {
+          "ask": "按下开关时，你看的是哪只钟？",
+          "followup": "打卡纸与塔钟使用同一时源吗？",
+          "release": "按下开关时，塔钟显示 21:00。"
+        },
+        "dock": {
+          "ask": "你亲眼看到了什么？",
+          "followup": "你用什么钟记录这个时刻？",
+          "release": "我看见灯亮时，港务时钟显示 21:06。"
+        },
+        "engineer": {
+          "ask": "合闸和亮灯之间有延迟吗？",
+          "followup": "线路中有没有定时器？",
+          "release": "我检查过线路，合闸后灯立即亮起。"
+        }
+      }
+    },
+    {
+      "id": "compare", "act": 2, "channel": "table", "trigger": "enter", "recall": ["interview"],
+      "task": "从获准公开的说法中挑选一个追问。不要确认谁犯了错。",
+      "options": {
+        "default": {"line": "请各自核对原始记录和校时单。", "needs": []},
+        "compare_clocks": {
+          "line": "上一幕提到了两只钟。怎样把两份记录换算到同一时源？",
+          "needs": ["interview.watch", "interview.dock"]
+        },
+        "compare_events": {
+          "line": "能把合闸和亮灯放在同一条时间线上吗？",
+          "needs": ["interview.watch", "interview.engineer"]
+        }
+      }
+    },
+    {
+      "id": "revisit", "act": 2, "channel": "per_role", "trigger": "before_ready",
+      "recall": ["interview"], "task": "仅向本人核对最初的说法，允许保留不同意见。",
+      "targets": {
+        "watch": {"ask": "对照校时单，你现在会怎样描述按下开关的时刻？", "followup": null, "release": null}
+      }
+    }
+  ]
+}

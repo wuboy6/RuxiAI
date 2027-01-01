@@ -1,0 +1,7 @@
+{
+  "paths": [
+    "./skills",
+    "./addons/dm/skills",
+    "./addons/revise/skills"
+  ]
+}

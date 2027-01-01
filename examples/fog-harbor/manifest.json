@@ -1,0 +1,17 @@
+{
+  "format": "ruxi.pack/0.1",
+  "kind": "host",
+  "id": "example.fog-harbor",
+  "revision": 2,
+  "title": "雾港最后一班船",
+  "summary": "旧港断电，最后一班渡船失去了航标。两份值班记录，只有合在一起才能确定返航的灯号。",
+  "players": [2, 3],
+  "requires": ["reading/1", "ready/1", "vote-unanimous/1"],
+  "rights": {
+    "credit": "Wuboy · RuxiAI 原创旧格式教学本",
+    "play": "personal",
+    "redistribute": "ask",
+    "adapt": "ask",
+    "commercial": "ask"
+  }
+}
